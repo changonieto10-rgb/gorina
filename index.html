@@ -456,14 +456,21 @@
   /* Overlay sitio cerrado */
   #overlay-cerrado {
     display:none; position:fixed; inset:0; z-index:9999;
-    background:rgba(10,10,10,0.97);
+    background:#0A0A0A; overflow-y:auto;
     flex-direction:column; align-items:center; justify-content:center;
     text-align:center; padding:30px;
   }
   #overlay-cerrado.activo { display:flex; }
   .cerrado-icon { font-size:60px; margin-bottom:20px; }
-  .cerrado-titulo { font-family:'Playfair Display',serif; font-size:28px; color:#A0221E; margin-bottom:12px; }
-  .cerrado-texto { font-size:16px; color:#aaa; max-width:320px; line-height:1.6; }
+  .cerrado-titulo { font-family:'Playfair Display',serif; font-size:28px; color:#FFFFFF; margin-bottom:12px; padding-bottom:10px; border-bottom:2px solid #A0221E; }
+  .cerrado-logo { width:96px; height:96px; border-radius:50%; object-fit:cover; border:3px solid #A0221E; margin-bottom:18px; }
+  .cerrado-hola { font-size:15px; color:#CFCFCF; letter-spacing:1px; margin-bottom:6px; }
+  .cerrado-opciones { margin-top:20px; display:flex; flex-direction:column; gap:10px; width:100%; max-width:320px; }
+  .cerrado-op { display:flex; align-items:center; gap:14px; text-align:left; background:rgba(255,255,255,0.07); border:1px solid #333; border-radius:12px; padding:12px 16px; color:#DDD; font-size:14px; line-height:1.35; }
+  .cerrado-op span { font-size:26px; }
+  .cerrado-op strong { color:#FFFFFF; font-size:17px; }
+  .cerrado-gracias { margin-top:22px; color:#FFFFFF; font-family:'Playfair Display',serif; font-size:18px; }
+  .cerrado-texto { font-size:16px; color:#FFFFFF; max-width:320px; line-height:1.6; }
 
   /* Btn envio deshabilitado */
   .entrega-btn.deshabilitado {
@@ -475,9 +482,14 @@
 </head>
 <body>
 <div id="overlay-cerrado">
-  <div class="cerrado-icon">🔴</div>
-  <div class="cerrado-titulo">Estamos cerrados</div>
-  <div class="cerrado-texto">Por el momento no estamos tomando pedidos. ¡Volvemos pronto!</div>
+  <img id="cerrado-logo" class="cerrado-logo" alt="La Vizcachera del Chango Nieto">
+  <div class="cerrado-hola">¡Feliz Navidad! 🎄</div>
+  <div class="cerrado-titulo">¡Felices Fiestas!</div>
+  <div class="cerrado-texto">Les deseamos una Navidad llena de alegría y buena mesa, junto a los suyos.</div>
+  <div class="cerrado-opciones">
+    <div class="cerrado-op"><span>🕖</span><div>Volvemos a abrir<br><strong>sábado 26 · 19:00 hs</strong></div></div>
+  </div>
+  <div class="cerrado-gracias">¡Gracias por elegirnos!</div>
 </div>
 
 
@@ -493,6 +505,7 @@
     </div>
   </div>
 </header>
+<script>(function(){var l=document.querySelector('.header .logo'),o=document.getElementById('cerrado-logo');if(l&&o)o.src=l.src;})();</script>
 
 <!-- HERO -->
 <div class="hero">
