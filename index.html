@@ -1109,19 +1109,20 @@ function actualizarBtnEnvio() {
   const diaEl = document.getElementById('pedido-dia');
   const btnEnvio = document.getElementById('btn-envio');
   if(!btnEnvio) return;
-  if(diaEl && diaEl.value && esFechaPatria(diaEl.value)) {
+  // El envío solo se hace jueves a domingo (según el día elegido; si no hay, hoy)
+  const diaRef = (diaEl && diaEl.value) ? diaEl.value : hoy;
+  let bloquear = ![0,4,5,6].includes(new Date(diaRef+'T12:00:00').getDay());
+  if(!bloquear && diaEl && diaEl.value && esFechaPatria(diaEl.value)) {
     const horarioEl = document.getElementById('horario-texto');
     const horarioVal = horarioEl ? horarioEl.value : '';
     const esMediodia = horarioVal && horarioVal !== 'Lo antes posible' && parseInt(horarioVal.split(':')[0]) < 19;
     const sinHorario = !horarioVal;
-    if(esMediodia || sinHorario) {
-      btnEnvio.style.opacity = '0.35';
-      btnEnvio.style.pointerEvents = 'none';
-      if(typeof tipo !== 'undefined' && tipo === 'envio') setTipo('retiro');
-    } else {
-      btnEnvio.style.opacity = '';
-      btnEnvio.style.pointerEvents = '';
-    }
+    if(esMediodia || sinHorario) bloquear = true;
+  }
+  if(bloquear) {
+    btnEnvio.style.opacity = '0.35';
+    btnEnvio.style.pointerEvents = 'none';
+    if(typeof tipo !== 'undefined' && tipo === 'envio') setTipo('retiro');
   } else {
     btnEnvio.style.opacity = '';
     btnEnvio.style.pointerEvents = '';
@@ -1360,6 +1361,7 @@ function enviar() {
   if(!horarioVal){alert('Por favor indicá el horario deseado.');return;}
   if(tipo==='envio'){
     const dow=new Date(diaVal+'T12:00:00').getDay();
+    if(![0,4,5,6].includes(dow)){alert('El envío a domicilio es de jueves a domingo. Elegí otro día o pasá a retirar por el local. ¡Gracias!');return;}
   }
   if(!pagoElegido){alert('Por favor elegí un medio de pago.');return;}
 
